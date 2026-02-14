@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veux-tu être ma Valentine ?</title>
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #000000, #ff1493, #000000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 42px;
+    text-shadow: 0 0 15px #ff69b4;
+}
+
+button {
+    padding: 15px 35px;
+    margin: 20px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: linear-gradient(45deg, hotpink, deeppink);
+    color: white;
+}
+
+.yes:hover {
+    transform: scale(1.2);
+}
+
+.no {
+    background: black;
+    color: hotpink;
+    border: 2px solid hotpink;
+}
+
+.message {
+    font-size: 35px;
+    margin-top: 20px;
+    animation: pop 1s ease-in-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+/* FLEURS MAGNIFIQUES */
+
+.flower {
+    position: absolute;
+    width: 50px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    filter: drop-shadow(0 0 10px hotpink);
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Veux-tu être ma Valentine ? 💖</h1>
+    <button class="yes" onclick="sayYes()">Oui</button>
+    <button class="no" onclick="moveButton(this)">Non</button>
+    <div id="result"></div>
+</div>
+
+<script>
+
+function sayYes() {
+
+    document.getElementById("result").innerHTML =
+    "<div class='message'>🌹 Oui c'est magnifique ! 🌹<br>Je suis l'homme de ta vie 💕</div>";
+
+    const flowers = [
+        "https://i.imgur.com/0XKznlT.png",
+        "https://i.imgur.com/3ZQ3Z4B.png",
+        "https://i.imgur.com/Av5nF8B.png"
+    ];
+
+    for(let i=0; i<60; i++){
+        let flower = document.createElement("img");
+        flower.src = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.className = "flower";
+
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.width = (Math.random() * 40 + 30) + "px";
+        flower.style.animationDuration = (Math.random() * 4 + 3) + "s";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+            flower.remove();
+        }, 7000);
+    }
+}
+
+function moveButton(btn) {
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 80 + "vh";
+    btn.style.left = Math.random() * 80 + "vw";
+}
+
+</script>
+
+</body>
+</html>
